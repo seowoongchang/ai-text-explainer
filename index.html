@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Try three interactive demos to see how AI learns patterns, uses context, and generates text one piece at a time.">
+  <title>How does AI generate text?</title>
+  <link rel="stylesheet" href='./style.css'>
+  <script src="./carousel.js" defer></script>
+  <script src='./demo.js' defer></script>
+</head>
+<body>
+  <header class="hero" id="top">
+    <div class="hero-content">
+      <h1>How does AI generate text?</h1>
+      <p class="hero-credit">by Seowoong Chang, Cedar Park High School, Class of 2029</p>
+      <p class="hero-credit">Explorables 2027 Challenge</p>
+    </div>
+    <a class="hero-next" href="#intro" aria-label="Scroll to the introduction"><span aria-hidden="true"></span></a>
+  </header>
+
+  <main class="wrap">
+    <div class="intro" id="intro" tabindex="-1">
+      <p>Try finishing the sentence "once upon a ___" in your head! What did you think of... <em>time</em>? An AI does the same thing but over and over again, using the text it has so far.</p>
+      <figure class="intro-photo" aria-label="Images about AI" aria-roledescription="carousel">
+        <div class="carousel-row">
+          <img class="carousel-preview carousel-preview-before" alt="">
+          <button class="carousel-arrow carousel-previous" type="button" aria-label="Previous image"></button>
+          <div class="carousel-frame">
+            <img class="carousel-current" src="https://cdn.dida.do/bird-(3).png" alt="Bird illustration from Dida">
+            <p class="carousel-unavailable" hidden>Image unavailable here. Use the source link below to open it.</p>
+          </div>
+          <button class="carousel-arrow carousel-next" type="button" aria-label="Next image"></button>
+          <img class="carousel-preview carousel-preview-after" alt="">
+        </div>
+        <figcaption>Image from <a href="https://cdn.dida.do/bird-(3).png">Dida</a></figcaption>
+        <span class="carousel-status" aria-live="polite"></span>
+      </figure>
+      <nav aria-label="Jump to a demo">
+        <a href="#pick">Pick the next word</a>
+        <a href="#context">Change the context</a>
+        <a href="#training">Try training</a>
+      </nav>
+    </div>
+
+    <section id="pick" aria-labelledby="pick-title">
+      <h2 id="pick-title">What word comes next?</h2>
+      <p>Click on a word to finish the sentence, then press <strong>check</strong> to compare your choice to how AI chose to finish it.</p>
+      <div class="demo">
+        <div class="pick-layout">
+          <img class="robot-art" src="./assets/robot.png" width="2048" height="2048" alt="Hand-drawn green chip labeled AI">
+          <div class="pick-workspace">
+            <p class="sentence"><span id="pick-prompt"></span> <span class="word-slot" id="pick-slot" aria-label="Blank"></span></p>
+            <div class="controls word-bank" id="pick-tiles" role="group" aria-label="Word tiles"></div>
+          </div>
+        </div>
+        <div class="panel controls">
+          <button class="primary" type="button" id="pick-check" disabled>Check</button>
+          <button type="button" id="pick-next">New sentence</button>
+        </div>
+        <div class="result panel" id="pick-result" hidden>
+          <p id="pick-verdict" role="status"></p>
+          <blockquote id="pick-example"></blockquote>
+          <h3>Illustrative chances</h3>
+          <div id="pick-bars" class="bars"></div>
+          <p class="small-note">These numbers show how the comparison would work. The AI example was saved when this draft was made.</p>
+        </div>
+      </div>
+      <p>Lots of words can fit in the same sentence. A language model estimates how likely each possible next pice of text actually is. Those peices are called <strong>tokens </strong>. A token can be a whole word, part of a word, or even a punctuation.</p>
+    </section>
+
+    <section id="context" aria-labelledby="context-title">
+      <h2 id="context-title">Change the clue, change the story</h2>
+      <p>Choose where you are and compare the next likely words. Press <strong>Next peice</strong> to add one to the sentence and see how the predictions change.</p>
+      <div class="demo">
+        <div class="context-stage">
+          <div class="controls scene-controls" role="group" aria-label="Story setting">
+            <button type="button" data-scene="paper" aria-pressed="true">Paper map</button>
+            <button type="button" data-scene="phone" aria-pressed="false">Phone map</button>
+          </div>
+          <div class="context-layout">
+            <img class="scene-art" id="scene-art" src="./assets/papermap.png" width="2048" height="2048" alt="Hand-drawn paper map">
+            <div>
+              <p class="clue" id="scene-clue"></p>
+              <p class="sentence context-sentence"><span>I looked for a</span><span id="scene-output"></span></p>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="controls">
+            <button type="button" class="primary" id="scene-step">Next piece</button>
+            <button type="button" id="scene-reset">Reset</button>
+          </div>
+          <p class="context-readout" id="scene-status" role="status"></p>
+          <div class="bars" id="scene-bars"></div>
+        </div>
+      </div>
+      <p>The surrounding text is called the <strong>context</strong>. Each new token joins the context and can change what comes next. This example uses scripted steps you can compare across both use cases.</p>
+    </section>
+
+    <section id="training" aria-labelledby="training-title">
+      <h2 id="training-title">Where do the predictions come from?</h2>
+      <p>Give this tiny model examples of how "the bee flew to the ___" ends. How many times do you need to add <strong>hive</strong> before it becomes more likely than <strong>flower</strong>?</p>
+      <div class="demo">
+        <div class="training-grid">
+          <div class="training-card">
+            <img class="training-art" src="./assets/flower.png" width="2000" height="2000" alt="" />
+            <button type="button" data-example="flower">Add “flower”</button>
+          </div>
+          <div class="training-card">
+            <img class="training-art" src="./assets/hive.png" width="2000" height="2000" alt="">
+            <button type="button" data-example="hive">Add “hive”</button>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>What the toy model predicts</h3>
+          <div id="training-bars" class="bars"></div>
+          <div class="controls training-controls">
+            <button type="button" id="training-reset">Reset examples</button>
+            <p class="status" id="training-status" role="status"></p>
+          </div>
+        </div>
+      </div>
+      <p><strong>Congrats!</strong> You've just trained a small model. During training, a text generating AI practices predicting tokens on lots of text and adjusts its settings to get better. Those learned patterns can help shape the predictions it makes later.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p>made and hand-drawn with <span class="footer-heart" role="img" aria-label="love">♥</span> by Seowoong Chang.</p>
+  </footer>
+</body>
+</html>

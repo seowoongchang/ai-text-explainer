@@ -30,6 +30,7 @@ Made with ❤️ and drawn by **Seowoong Chang** for the Explorables Hackathon 2
 
 - **Atom text editor:** programmed with love
 - **Claude Opus 5.6 (medium):** helped me learn how to create image carousels and move JavaScript functions
+- **ibisPaint X and Infinite Painter for iPad:** used to create the handmade visuals
 
 ## 🎨 Credits
 

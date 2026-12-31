@@ -1,3 +1,7 @@
+document.querySelector('#start').addEventListener('click', () => {
+  window.location.hash = 'intro';
+});
+
 function renderBars(container, scores, highlight) {
   const entries = Object.entries(scores);
   const rows = entries.map((pair) => {
@@ -121,7 +125,7 @@ const scenes = {
   paper: {
     image: './assets/papermap.png',
     imageAlt: 'Hand-drawn paper map',
-    clue: 'I unfolded the paper map and traced a route through the woods.',
+    clue: 'I unfolded a paper map and traced a route through the woods.',
     pieces: [' trail', ' that', ' led', ' uphill', '.'],
     scores: [
       { trail: 65, pin: 5, 'Other pieces': 30 },

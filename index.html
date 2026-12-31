@@ -5,18 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Try three interactive demos to see how AI learns patterns, uses context, and generates text one piece at a time.">
   <title>How does AI generate text?</title>
-  <link rel="stylesheet" href='./style.css'>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Fraunces:wght@600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="./style.css">
   <script src="./carousel.js" defer></script>
-  <script src='./demo.js' defer></script>
+  <script src="./demo.js" defer></script>
 </head>
 <body>
   <header class="hero" id="top">
-    <div class="hero-content">
-      <h1>How does AI generate text?</h1>
-      <p class="hero-credit">by Seowoong Chang, Cedar Park High School, Class of 2029</p>
-      <p class="hero-credit">Explorables 2027 Challenge</p>
+    <div class="hero-layout wrap">
+      <div class="hero-content">
+        <h1>How does AI generate text?</h1>
+        <p class="hero-credit">by Seowoong Chang, Cedar Park High School, Class of 2029</p>
+        <p class="hero-credit">Explorables 2027 Challenge</p>
+        <button class="hero-start" id="start" type="button">Start</button>
+      </div>
+      <img class="hero-art" src="./assets/robot.png" width="2048" height="2048" alt="Hand-drawn green chip labeled AI">
     </div>
-    <a class="hero-next" href="#intro" aria-label="Scroll to the introduction"><span aria-hidden="true"></span></a>
   </header>
 
   <main class="wrap">
@@ -25,12 +31,12 @@
       <figure class="intro-photo" aria-label="Images about AI" aria-roledescription="carousel">
         <div class="carousel-row">
           <img class="carousel-preview carousel-preview-before" alt="">
-          <button class="carousel-arrow carousel-previous" type="button" aria-label="Previous image"></button>
+          <button class="carousel-previous" type="button" aria-label="Previous image">‹</button>
           <div class="carousel-frame">
             <img class="carousel-current" src="https://cdn.dida.do/bird-(3).png" alt="Bird illustration from Dida">
             <p class="carousel-unavailable" hidden>Image unavailable here. Use the source link below to open it.</p>
           </div>
-          <button class="carousel-arrow carousel-next" type="button" aria-label="Next image"></button>
+          <button class="carousel-next" type="button" aria-label="Next image">›</button>
           <img class="carousel-preview carousel-preview-after" alt="">
         </div>
         <figcaption>Image from <a href="https://cdn.dida.do/bird-(3).png">Dida</a></figcaption>
@@ -48,54 +54,68 @@
       <p>Click on a word to finish the sentence, then press <strong>check</strong> to compare your choice to how AI chose to finish it.</p>
       <div class="demo">
         <div class="pick-layout">
-          <img class="robot-art" src="./assets/robot.png" width="2048" height="2048" alt="Hand-drawn green chip labeled AI">
+          <img class="robot-art" src="./assets/robot.png" width="2048" height="2048" alt="">
           <div class="pick-workspace">
             <p class="sentence"><span id="pick-prompt"></span> <span class="word-slot" id="pick-slot" aria-label="Blank"></span></p>
             <div class="controls word-bank" id="pick-tiles" role="group" aria-label="Word tiles"></div>
+            <div class="controls pick-actions">
+              <button type="button" id="pick-check" disabled>Check</button>
+              <button type="button" id="pick-next">New sentence</button>
+            </div>
           </div>
-        </div>
-        <div class="panel controls">
-          <button class="primary" type="button" id="pick-check" disabled>Check</button>
-          <button type="button" id="pick-next">New sentence</button>
         </div>
         <div class="result panel" id="pick-result" hidden>
           <p id="pick-verdict" role="status"></p>
-          <blockquote id="pick-example"></blockquote>
+          <p class="pick-quote"><q id="pick-example"></q></p>
           <h3>Illustrative chances</h3>
           <div id="pick-bars" class="bars"></div>
           <p class="small-note">These numbers show how the comparison would work. The AI example was saved when this draft was made.</p>
         </div>
       </div>
-      <p>Lots of words can fit in the same sentence. A language model estimates how likely each possible next pice of text actually is. Those peices are called <strong>tokens </strong>. A token can be a whole word, part of a word, or even a punctuation.</p>
+      <div class="section-explainer">
+        <h3>What’s a token?</h3>
+        <img src="./assets/robot.png" width="2048" height="2048" alt="" loading="lazy">
+        <p>Many words can go into a sentence. A language model calculates the probability of each potential next item of text. These items may be full words, parts of words and special characters (such as full stops and commas) – referred to as ‘tokens’. Both ‘bird’ and ‘tree’ both make sense following ‘Outside my window, I saw a’. Alternatively, if you were relating another type of story ‘spaceship’ could also follow. The model assigns a probability to each option based on what has been typed so far.</p>
+        <p>Prior to analysing any text, a ‘tokenizer’ programme divides text into sections and assigns a number to each. For example, one tokenizer may divide ‘unwatched.’ into three tokens – ‘un,’, ‘watch,’ and ‘ed.’. Another may divide it in a different way. Furthermore, the space before a word may also form part of a token. As a result, more than five tokens may be used to represent a five-word sentence. When the AI provides a response these tokens are converted into text and punctuation which appear on your computer screen.</p>
+        <h4>Whole words</h4>
+        <p>As mentioned above, a real language model assigns different probabilities to possible subsequent tokens – similar to the coloured bars which appeared when you pressed Check. ‘Other words’ represents additional options which have not been used in the game. Again, the percentages shown are just examples. However, they demonstrate the decisions which a text generating AI has to make. Based on its own settings, such an AI may always select the most probable option, or alternatively select amongst a range of options favouring those with higher probabilities.</p>
+        <p>As mentioned, selecting ‘bird’ completes just one gap. Now that the model has recognised ‘Outside my window, I saw a bird’, it calculates what may follow including this word.</p>
+      </div>
     </section>
 
     <section id="context" aria-labelledby="context-title">
       <h2 id="context-title">Change the clue, change the story</h2>
       <p>Choose where you are and compare the next likely words. Press <strong>Next peice</strong> to add one to the sentence and see how the predictions change.</p>
       <div class="demo">
-        <div class="context-stage">
-          <div class="controls scene-controls" role="group" aria-label="Story setting">
-            <button type="button" data-scene="paper" aria-pressed="true">Paper map</button>
-            <button type="button" data-scene="phone" aria-pressed="false">Phone map</button>
-          </div>
-          <div class="context-layout">
-            <img class="scene-art" id="scene-art" src="./assets/papermap.png" width="2048" height="2048" alt="Hand-drawn paper map">
-            <div>
-              <p class="clue" id="scene-clue"></p>
-              <p class="sentence context-sentence"><span>I looked for a</span><span id="scene-output"></span></p>
-            </div>
+        <div class="controls scene-controls" role="group" aria-label="Story setting">
+          <button type="button" data-scene="paper" aria-pressed="true">Paper map</button>
+          <button type="button" data-scene="phone" aria-pressed="false">Phone map</button>
+        </div>
+        <div class="context-layout">
+          <img class="scene-art" id="scene-art" src="./assets/papermap.png" width="2048" height="2048" alt="Hand-drawn paper map">
+          <div>
+            <p class="clue" id="scene-clue"></p>
+            <p class="sentence context-sentence"><span>I looked for a</span><span id="scene-output"></span></p>
           </div>
         </div>
         <div class="panel">
           <div class="controls">
-            <button type="button" class="primary" id="scene-step">Next piece</button>
+            <button type="button" id="scene-step">Next piece</button>
             <button type="button" id="scene-reset">Reset</button>
           </div>
           <p class="context-readout" id="scene-status" role="status"></p>
           <div class="bars" id="scene-bars"></div>
         </div>
       </div>
-      <p>The surrounding text is called the <strong>context</strong>. Each new token joins the context and can change what comes next. This example uses scripted steps you can compare across both use cases.</p>
+      <div class="section-explainer">
+        <h3>How do earlier words change the next one?</h3>
+        <img src="./assets/phone.png" width="2000" height="2000" alt="" loading="lazy">
+        <p>As you work through a task, further ‘tokens’ are added to a context which can alter subsequent responses. Below are two examples which you can use to compare. Before clicking on ‘Next piece’, examine what remains constant when switching between the two scenarios. As stated above, the final sentence continues to read “I looked for a trail that led uphill.” Different information provided in the prior sentence causes the model to alter its suggestions.</p>
+        <p>If you just saw ‘I looked for a ___’ then a wide range of options could complete this. However, adding information regarding opening a paper map and finding a path in the forest means that ‘trail’ becomes a suitable completion. When moving to use a ‘map’ (with points of interest) ‘pin’ works well. Whilst ‘looked’ and ‘for’ are adjacent to the gap, information relating to ‘woods’ and ‘points of interest’ provide significantly better guidance regarding what should follow.</p>
+        <p>Context evolves as you compose your response. After inserting ‘pin’, the model obtains fresh information to help it identify the next suitable word – for example, ‘near’, then ‘the,’ and finally ‘entrance.’. Try exploring the paper map example too. Again, the initial statement develops to read ‘I looked for a trail which took me up’. At the point where each sentence is completed, the model is using two distinct groups of information – despite the original sentence being identical in both instances.</p>
+        <h4>Chat</h4>
+        <p>Within a chat scenario, context may comprise your query together with previous communications relayed by the app and any additional information or quotes which the app includes with your query. There is a maximum number of tokens which the model can process at one time – known as the ‘context window’. For instance, if you state at the beginning of a lengthy chat that you are organising a walk to take place in the rain, but do not re-include this information when making a later query, then the model cannot use this information (unless the app re-issues it, or you re-state it). Additional information can affect appropriate responses.</p>
+      </div>
     </section>
 
     <section id="training" aria-labelledby="training-title">
@@ -103,16 +123,16 @@
       <p>Give this tiny model examples of how "the bee flew to the ___" ends. How many times do you need to add <strong>hive</strong> before it becomes more likely than <strong>flower</strong>?</p>
       <div class="demo">
         <div class="training-grid">
-          <div class="training-card">
+          <div class="training-example">
             <img class="training-art" src="./assets/flower.png" width="2000" height="2000" alt="" />
             <button type="button" data-example="flower">Add “flower”</button>
           </div>
-          <div class="training-card">
+          <div class="training-example">
             <img class="training-art" src="./assets/hive.png" width="2000" height="2000" alt="">
             <button type="button" data-example="hive">Add “hive”</button>
           </div>
         </div>
-        <div class="panel">
+        <div class="panel training-results">
           <h3>What the toy model predicts</h3>
           <div id="training-bars" class="bars"></div>
           <div class="controls training-controls">
@@ -121,12 +141,35 @@
           </div>
         </div>
       </div>
-      <p><strong>Congrats!</strong> You've just trained a small model. During training, a text generating AI practices predicting tokens on lots of text and adjusts its settings to get better. Those learned patterns can help shape the predictions it makes later.</p>
+      <div class="section-explainer">
+        <h3>How do real models learn and get used?</h3>
+        <img src="./assets/hive.png" width="2000" height="2000" alt="" loading="lazy">
+        <p>During training, a text-based AI predicts words (or ‘tokens’) and refines its own ‘knowledge’ to improve. These learnt patterns may then be used to inform future predictions. For instance, in the bee example, introducing examples causes a basic count to be modified – and if most examples contain the word ‘flower’, the model recognises that ‘flower’ should be favoured. Larger models modify numerous ‘parameters’ to allow them to recognise and utilise patterns from a wide range of sentences to make their own predictions.</p>
+        <h4>Play along</h4>
+        <p>You can also play a game to help train a model. Provide it with a partial sentence (for example, ‘The bee flew to the’) and then check what probability it assigned to the actual next part of that sentence. If the text continues with ‘hive’ and the model has assigned a low probability to this, the model is tweaked so that ‘hive’ becomes more favoured in such circumstances. As a vast amount of text is processed in this way, models learn much about language – including correct spellings and sentence structure as well as relationships between concepts. This initial extensive training phase is known as pre-training.</p>
+        <h4>Further training</h4>
+        <p>Typically, chatbots undergo further training. For example, developers can provide suitable responses to common requests such as providing route information, providing a brief summary and explaining mathematical problems. Additionally, people can assess pairs of responses and identify which was most helpful. To evaluate how well a model deals with new information, teams can present it with examples that were not used during its training. As mentioned earlier, models can also make errors even if they appear to respond correctly – so appropriate evaluation is key.</p>
+        <h4>Using models</h4>
+        <p>Various organisations utilise trained models. For example, GitHub Copilot proposes further lines of code as people type, whilst Intercom’s Fin searches for relevant information relating to a firm’s support information and uses this to respond to customers. Again, these products provide new information (code and information on returns, for example) which the model can use immediately – avoiding re-training. Programmers can execute proposed code to verify it and support staff can step in to assist customers where required.</p>
+      </div>
+    </section>
+
+    <section class="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title">Sources</h2>
+      <ul>
+        <li><a href="https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens">OpenAI Help Center — Understanding and counting tokens</a></li>
+        <li><a href="https://developers.google.com/machine-learning/crash-course/llm">Google Machine Learning Crash Course — Introduction to large language models</a></li>
+        <li><a href="https://www.cs.columbia.edu/~johnhew/coms4705/lecs-html/lec_13_methods_gen_finetune.html">Columbia University — Pretraining, fine-tuning, and generation</a></li>
+        <li><a href="https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets">Google Machine Learning Crash Course — Training and test datasets</a></li>
+        <li><a href="https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-in-ides">GitHub Docs — Copilot in code editors</a></li>
+        <li><a href="https://www.intercom.com/help/en/articles/7837535-fin-ai-agent-faqs">Intercom Help — Fin AI Agent FAQ</a></li>
+        <li><a href="https://www.3blue1brown.com/lessons/mini-llm">Video by 3Blue1Brown — Large Language Models explained briefly</a></li>
+      </ul>
     </section>
   </main>
 
   <footer class="site-footer wrap">
-    <p>made and hand-drawn with <span class="footer-heart" role="img" aria-label="love">♥</span> by Seowoong Chang.</p>
+    <img src="./assets/footer.png" width="1500" height="500" alt="Made with love by Seowoong Chang" loading="lazy">
   </footer>
 </body>
 </html>
